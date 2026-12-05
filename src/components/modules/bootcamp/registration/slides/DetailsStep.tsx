@@ -25,16 +25,14 @@ const fields: { name: keyof Participant; label: string; type?: string; placehold
   { name: "cv", label: "CV Link (Google Drive, etc)", type: "url", placeholder: "ex: https://drive.google.com/..." },
 ];
 
-export default function DetailsStep({ count, instagramUrl, posterUrl, onBack, onNext }: {
+export default function DetailsStep({ count, posterUrl, onBack, onNext }: {
   count: number;
-  instagramUrl: string;
   posterUrl: string;
   onBack: () => void;
   onNext: () => void;
 }) {
   const { register, control, trigger, getValues, setError, formState: { errors } } = useFormContext<RegistrationFormValues>();
   const indices = Array.from({ length: count }, (_, index) => index);
-  const instagramHandle = new URL(instagramUrl).pathname.split("/").filter(Boolean)[0];
 
   async function validateDetails() {
     const names: FieldPath<RegistrationFormValues>[] = ["findUs", "socialProof"];
@@ -98,9 +96,12 @@ export default function DetailsStep({ count, instagramUrl, posterUrl, onBack, on
           <div className="mb-4 rounded-md border-2 border-green-300/50 bg-gray-50/75 p-4">
             <ol className="font-lato-regular mt-2 ml-4 list-decimal space-y-1 text-sm text-gray-700">
               <li>
-                Follow our Instagram{" "}
-                <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="font-lato-bold text-blue-600 hover:underline">
-                  {instagramHandle ? `@${instagramHandle}` : "account"}
+                Follow both Instagram accounts:{" "}
+                <a href="https://www.instagram.com/180dcugm" target="_blank" rel="noopener noreferrer" className="font-lato-bold text-blue-600 hover:underline">
+                  @180dcugm
+                </a>{" & "}
+                <a href="https://www.instagram.com/180dccaseseries?avpt=eHcyemluZXlrZGFi&utm_source=qr" target="_blank" rel="noopener noreferrer" className="font-lato-bold text-blue-600 hover:underline">
+                  @180dccaseseries
                 </a>
               </li>
               <li>
@@ -110,7 +111,11 @@ export default function DetailsStep({ count, instagramUrl, posterUrl, onBack, on
                 </a>{" "}
                 on your Instagram story
               </li>
-              <li>Upload both screenshots to one Google Drive folder and share the link below</li>
+              <li>
+                {count > 1
+                  ? "Upload each participant's screenshots to their respective folders within the same Google Drive folder, then share the main folder link below."
+                  : "Upload your screenshots to one Google Drive folder and share the link below."}
+              </li>
             </ol>
           </div>
           <InputField<RegistrationFormValues>

@@ -19,11 +19,9 @@ const steps = ["Register", "Details", "Payment", "Complete"];
 
 export default function RegistrationForm({
   fees,
-  instagramUrl,
   posterUrl,
 }: {
   fees: Record<RegistrationType, number | null>;
-  instagramUrl: string;
   posterUrl: string;
 }) {
   const router = useRouter();
@@ -96,9 +94,14 @@ export default function RegistrationForm({
                   </Button>
                 ))}
               </div>
+              <p className="font-lato-regular mt-4 text-sm text-gray-600">
+                <strong className="font-lato-bold">Special note:</strong> Participants registering
+                as a Duo or Team will remain in the same group throughout the program and will not be
+                separated during team assignments.
+              </p>
             </div>
           )}
-          {step === 2 && <DetailsStep count={participantCounts[regType]} instagramUrl={instagramUrl} posterUrl={posterUrl} onBack={() => goToStep(1)} onNext={() => goToStep(3)} />}
+          {step === 2 && <DetailsStep count={participantCounts[regType]} posterUrl={posterUrl} onBack={() => goToStep(1)} onNext={() => goToStep(3)} />}
           {step === 3 && <PaymentStep count={participantCounts[regType]} fee={fees[regType]} error={submitError} onBack={() => {
             form.resetField("paymentProof");
             goToStep(2);
