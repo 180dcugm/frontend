@@ -1,7 +1,7 @@
 import { Hero, Timeline, GuideBookBootcamp, Speaker } from "@/components/modules/bootcamp";
 import AOSInit from "@/components/elements/AOSInit";
-import Container from "@/components/layout/Container";
 import CTASection180 from "@/components/elements/CTASection180";
+import { getBootcampConfig } from "@/lib/bootcamp/config";
 
 export const metadata = {
   title: "Bootcamp | 180 Degrees Consulting UGM",
@@ -14,7 +14,7 @@ export default function Bootcamp() {
       <Hero />
       <Speaker />
       <Timeline />
-      <GuideBookBootcamp />
+      <GuideBookBootcamp guidebookUrl={getBootcampConfig().guidebookUrl} />
       <CTASection180
         title={
           <>

@@ -5,26 +5,32 @@ import Container from "@/components/layout/Container";
 import { useMobile } from "@/hooks/MobileProvider";
 import { useTablet } from "@/hooks/TabletProvider";
 import { Play } from "lucide-react";
+import { bootcampBenefits } from "@/data/timelineBootcamp";
+
+function HeroActions() {
+  const buttonClass =
+    "font-avenir-heavy w-fit rounded-[24.23px] text-xl lg:text-[clamp(16px,1.5vw,24.23px)]";
+
+  return (
+    <div className="flex flex-col items-center gap-3 lg:items-start">
+      <Button180
+        color="green"
+        className={`${buttonClass} h-[59px]`}
+        text="Enroll Now"
+        icon={<Play />}
+        href="/events/bootcamp/registration"
+      />
+      <Button180
+        color="white"
+        className={`${buttonClass} h-12`}
+        text="Guidebook"
+        href="#bootcamp-guidebook"
+      />
+    </div>
+  );
+}
 
 export function Hero() {
-  const itemsDesktop = [
-    { line1: "Gain consulting skills", line2: "from experienced experts." },
-    { line1: "Apply knowledge in", line2: "hands-on workshops" },
-    { line1: "Network with like-", line2: "minded peers" },
-    { line1: "Get special mentoring from the", line2: "180DC UGM team & experts." },
-    { line1: "Solve real business problems", line2: "and compete for prizes." },
-    { line1: "Receive an e-certificate", line2: "upon completion." },
-  ];
-
-  const itemsMobile = [
-    { line1: "Gain consulting", line2: "skills", line3: "from experienced", line4: "experts." },
-    { line1: "Apply knowledge in", line2: "hands-on", line3: "workshops." },
-    { line1: "Network with", line2: "like-minded", line3: "peers" },
-    { line1: "Get special mentoring", line2: "from the 180DC UGM", line3: "team & experts." },
-    { line1: "Solve real business", line2: "problems and", line3: "compete for prizes." },
-    { line1: "Receive an e-", line2: "certificate upon", line3: "completion." },
-  ];
-
   const isMobile = useMobile();
   const isTablet = useTablet();
 
@@ -109,20 +115,8 @@ export function Hero() {
                     Every great consultant starts with one bold move, are you ready to make your own
                     WINNING MOVES?
                   </p>
-                  <div className="relative mt-[4.5%] hidden flex-row gap-x-2 lg:flex">
-                    <Button180
-                      color="green"
-                      className="font-avenir-heavy w-[30%] rounded-[24.23px] py-[17px] md:text-[14px] lg:text-[clamp(16px,1.5vw,24.23px)]"
-                      text="Enroll Me"
-                      icon={<Play />}
-                      href="/events/bootcamp/registration"
-                    />
-                    <Button180
-                      color="white"
-                      className="font-avenir-heavy w-[30%] rounded-[24.23px] py-[17px] md:text-[14px] lg:text-[clamp(16px,1.5vw,24.23px)]"
-                      text="Guidebook"
-                      href="https://drive.google.com/drive/folders/1AW7jYbjcmmGORcJJZLi0MePEtwwi6NU8?usp=drive_link"
-                    />
+                  <div className="relative mt-[4.5%] w-full max-w-[22rem]">
+                    <HeroActions />
                   </div>
                 </div>
               </div>
@@ -188,14 +182,13 @@ export function Hero() {
                   >
                     <div className="relative px-[4%] py-[4%] font-bold text-white">
                       <div className="z-10 hidden flex-row flex-wrap gap-x-4 gap-y-5 lg:flex lg:gap-y-3">
-                        {itemsDesktop.map((item, index) => (
+                        {bootcampBenefits.map(({ title }) => (
                           <div
-                            key={index}
+                            key={title}
                             className="w-fit rounded-r-[30px] rounded-bl-[30px] bg-white p-2 px-6"
                           >
                             <h2 className="font-lato-bold bg-gradient-to-r from-[#77BA47] to-[#58B9D1] bg-clip-text text-center text-transparent lg:text-[13px] xl:text-[18px] 2xl:text-[24px]">
-                              <div>{item.line1}</div>
-                              <div>{item.line2}</div>
+                              {title}
                             </h2>
                           </div>
                         ))}
@@ -224,16 +217,13 @@ export function Hero() {
                     className="relative z-30 w-[86%] py-[4%] font-bold text-white"
                   >
                     <div className="flex flex-row flex-wrap justify-center gap-x-1 gap-y-5 md:gap-y-2 lg:hidden">
-                      {itemsMobile.map((item, index) => (
+                        {bootcampBenefits.map(({ title }) => (
                         <div
-                          key={index}
+                            key={title}
                           className="m-1 flex w-fit items-center rounded-r-[12px] rounded-bl-[12px] bg-white p-2 px-3"
                         >
                           <h2 className="font-lato-bold bg-gradient-to-r from-[#77BA47] to-[#58B9D1] bg-clip-text text-center text-[13.73px] text-transparent sm:text-[16px] md:text-[20px]">
-                            <div>{item.line1}</div>
-                            <div>{item.line2}</div>
-                            <div>{item.line3}</div>
-                            {item.line4 ? <div>{item.line4}</div> : null}
+                              {title}
                           </h2>
                         </div>
                       ))}
@@ -241,20 +231,10 @@ export function Hero() {
                   </div>
                 </div>
               </div>
-              {/* Mobile Button 180 */}
+              {/* Mobile actions */}
               <div data-aos="fade-up" className="w-full lg:hidden">
-                <div className="relative mx-[6.7%] mt-[8%] flex flex-col gap-4 items-center justify-center md:mt-[5%]">
-                  <Button180
-                    color="green"
-                    className="font-avenir-heavy h-[59px] w-full text-[24.23px]"
-                    icon={<Play />}
-                    text={
-                      <>
-                        <span>Enroll Me</span>
-                      </>
-                    }
-                    href="/bootcamp/registration"
-                  />
+                <div className="relative mx-[6.7%] mt-[8%] md:mt-[5%]">
+                  <HeroActions />
                 </div>
               </div>
             </div>

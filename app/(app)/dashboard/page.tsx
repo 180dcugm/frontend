@@ -10,6 +10,13 @@ import { Button } from "@/components/elements/Form/button";
 
 const dashboardCards = [
   {
+    id: "bootcamp-2026",
+    title: "Consulting Bootcamp 2026–27",
+    description: "Review individual, duo, and team registrations and payment proofs",
+    href: "/dashboard/26-27/bootcamp",
+    type: "Bootcamp",
+  },
+  {
     id: "consulting-cycle-1",
     title: "Consulting Cycle 1",
     description: "Batch 25/26 Cycle 1 recruitment submissions",

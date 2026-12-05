@@ -6,6 +6,7 @@ import { ArrowRight, Calendar, Users, Briefcase, GraduationCap, Video } from "lu
 import EventLayout from "./layout/EventLayout";
 import EventCard from "./components/EventCard";
 import { cn } from "@/lib/utils";
+import { registrationPeriod } from "@/lib/bootcamp/registration";
 
 const programs = [
   {
@@ -25,7 +26,8 @@ const programs = [
     icon: Briefcase,
     image:
       "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1500&auto=format&fit=crop", // workshop/bootcamp setting
-    available: false,
+    available: true,
+    statusLabel: `Registration: ${registrationPeriod}`,
   },
   {
     title: "Academy",
@@ -72,6 +74,7 @@ export default function EventsHub() {
                 title={program.title}
                 description={program.description}
                 available={program.available}
+                statusLabel={program.statusLabel}
                 href={program.href}
                 image={program.image}
                 className={cn(

@@ -1,9 +1,9 @@
 import Container from "@/components/layout/Container";
 import Image from "next/image";
 
-export const GuideBookBootcamp = () => {
+export const GuideBookBootcamp = ({ guidebookUrl }: { guidebookUrl: string | null }) => {
   return (
-    <div className="relative">
+    <div id="bootcamp-guidebook" className="relative scroll-mt-24">
       {/* Mobile background */}
       <Image
         alt="backgroundBawahMobile"
@@ -58,13 +58,13 @@ export const GuideBookBootcamp = () => {
       />
       <Container className="relative z-30 flex h-fit w-screen flex-col items-center leading-none lg:justify-center">
         <Image
-          alt="bootcampTimeline"
+          alt="Bootcamp Guidebook"
           src="/img/bootcamp/bootcampGuidebook.webp"
           width={2000}
           height={2000}
           className="w-[100%] lg:w-[50%]"
         />
-        <div className="relative mt-[6%] flex h-[58vw] w-[90%] items-center justify-center lg:mb-[4%]">
+        <div className="relative mt-[6%] flex min-h-40 w-[90%] items-center justify-center pb-8 lg:mb-[4%]">
           <div className="z-30 flex h-full w-full items-center justify-center rounded-[20.43px] bg-gradient-to-b from-[#77BA47] to-[#58B9D1] p-[9.83px] lg:p-[31px]">
             <Image
               alt="down tree atas"
@@ -94,12 +94,15 @@ export const GuideBookBootcamp = () => {
               height={2000}
               className="pointer-events-none absolute bottom-0 left-0 z-50 w-[55%] -translate-x-[25%] translate-y-[35%] rotate-0 lg:left-20 lg:w-[20%] lg:translate-y-[60%]"
             />
-            <iframe
-              src="/file/ConsultingBootcampGuidebook.pdf"
-              className="relative z-40 h-[96%] w-[98%] rounded-[6px]"
-              title="PDF Viewer"
-              loading="lazy"
-            />
+            <div className="relative z-40 w-full rounded-lg bg-white px-6 py-10 text-center text-gray-900">
+              {guidebookUrl ? (
+                <a href={guidebookUrl} target="_blank" rel="noopener noreferrer" className="font-lato-bold text-green-700 underline">
+                  Open the Consulting Bootcamp Guidebook
+                </a>
+              ) : (
+                <p>The 2026–27 Consulting Bootcamp guidebook is coming soon.</p>
+              )}
+            </div>
           </div>
         </div>
       </Container>

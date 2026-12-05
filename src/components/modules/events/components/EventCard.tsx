@@ -2,13 +2,13 @@ import React from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { ArrowRight } from "lucide-react";
-import Button180 from "@/components/elements/Button180";
 
 interface EventCardProps {
   title: string;
   description: string;
   image?: string;
   available: boolean;
+  statusLabel?: string;
   href?: string;
   className?: string; // Bermanfaat untuk layout grid col-span
 }
@@ -18,6 +18,7 @@ const EventCard = ({
   description,
   image,
   available,
+  statusLabel,
   href = "#",
   className,
 }: EventCardProps) => {
@@ -55,7 +56,7 @@ const EventCard = ({
           {available ? (
             <div className="inline-flex items-center gap-2 rounded-full bg-[#1C5158] px-3 py-1">
               <div className="h-2 w-2 rounded-full bg-[#3CE0F9] shadow-[0_0_8px_#3CE0F9]"></div>
-              <span className="text-xs text-white">On Registration</span>
+              <span className="text-xs text-white">{statusLabel ?? "On Registration"}</span>
             </div>
           ) : (
             <div className="inline-flex items-center gap-2 rounded-full bg-[#525252] px-3 py-1">
@@ -79,13 +80,10 @@ const EventCard = ({
           </div>
 
           {/* Bottom Button Area */}
-          <div className={cn(!available && "pointer-events-none opacity-80")}>
-            <Button180
-              color="green"
-              size="sm"
-              text="Explore"
-              icon={<ArrowRight size={14} className="fill-white" />}
-            />
+          <div className={cn(!available && "opacity-80")}>
+            <span className="font-avenir-regular inline-flex items-center gap-2 rounded-[10px] border-r border-b-2 border-green-400 bg-green-300 px-6 py-2 text-sm text-white shadow-md transition-colors group-hover:bg-green-400">
+              Explore <ArrowRight size={14} aria-hidden="true" />
+            </span>
           </div>
         </div>
       </div>

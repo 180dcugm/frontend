@@ -1,34 +1,27 @@
+import { registrationPeriod } from "@/lib/bootcamp/registration";
+
+export const bootcampBenefits = [
+  { title: "Exclusive Mentoring", description: "Get focused, personalized guidance from experts in groups of only six participants." },
+  { title: "Real-World Practice", description: "Apply your skills in a hands-on deck-building session at the end of the program." },
+  { title: "Learn Directly from Experts", description: "Join live sessions led by experienced consulting professionals." },
+  { title: "Built for Ambitious Learners", description: "Beginner or intermediate, you belong here if you’re eager to learn." },
+  { title: "Structured Problem-Solving", description: "Define problems, investigate root causes, build issue trees, and develop hypothesis-driven approaches." },
+  { title: "Strategic Business Analysis", description: "Explore market trends, customer needs, competitor positioning, market sizing, and strategic alternatives." },
+  { title: "Data-Driven Decision-Making", description: "Interpret datasets, evaluate business performance, understand financial models, and assess scenarios." },
+  { title: "Consulting Communication", description: "Use the SCQA framework to structure a compelling narrative, build decks, and communicate recommendations." },
+];
+
+export const speakerSessions = [
+  { period: "4 January 2027", name: "Speaker Session #1", theme: "The Consulting Mindset: Every Great Solution Starts with the Right Questions" },
+  { period: "7 January 2027", name: "Speaker Session #2", theme: "The Strategy Lab: Turn Problems into Strategic Possibilities" },
+  { period: "10 January 2027", name: "Special Speaker Session", theme: "Beyond the Classroom: Learn from the People Behind the Practice" },
+  { period: "13 January 2027", name: "Speaker Session #3", theme: "The Insight Engine: Turn Data into Decisions" },
+  { period: "16 January 2027", name: "Speaker Session #4", theme: "The Deck Studio: Great Analysis Deserves a Great Story" },
+];
+
 export const timelineBootcampData = [
-  {
-    period: "9 - 19 November 2025",
-    description: "Registration Period",
-  },
-  {
-    period: "29 November 2025",
-    description: "Get to know the Playbook: Onboarding & Consulting 101",
-  },
-  {
-    period: "30 November 2025",
-    description: "The Art of The Problem: Problem Analysis",
-  },
-  {
-    period: "6 December 2025",
-    description: "Data to Decision: Business Research Methodology",
-  },
-  {
-    period: "13 December 2025",
-    description: "Business Case Competition: Case Walkthrough & Deck-Making",
-  },
-  {
-    period: "20 - 22 December 2025",
-    description: "Mentoring Period",
-  },
-  {
-    period: "28 December 2025",
-    description: "Mock Pitching",
-  },
-  {
-    period: "3 January 2026",
-    description: "Pitching Day",
-  },
+  { period: registrationPeriod, description: "Consulting Bootcamp Registration" },
+  ...speakerSessions.map(({ period, name }) => ({ period, description: name })),
+  { period: "22–24 January 2027", description: "Mentoring Session & Mock Pitching" },
+  { period: "31 January 2027", description: "Final Pitching + Awarding Day" },
 ];
