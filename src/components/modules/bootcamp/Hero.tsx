@@ -7,7 +7,7 @@ import { useTablet } from "@/hooks/TabletProvider";
 import { Play } from "lucide-react";
 import { bootcampBenefits } from "@/data/timelineBootcamp";
 
-function HeroActions() {
+function HeroActions({ guidebookUrl }: { guidebookUrl: string }) {
   const buttonClass =
     "font-avenir-heavy w-fit rounded-[24.23px] text-xl lg:text-[clamp(16px,1.5vw,24.23px)]";
 
@@ -24,13 +24,13 @@ function HeroActions() {
         color="white"
         className={`${buttonClass} h-12`}
         text="Guidebook"
-        href="#bootcamp-guidebook"
+        href={guidebookUrl}
       />
     </div>
   );
 }
 
-export function Hero() {
+export function Hero({ guidebookUrl }: { guidebookUrl: string }) {
   const isMobile = useMobile();
   const isTablet = useTablet();
 
@@ -116,7 +116,7 @@ export function Hero() {
                     WINNING MOVES?
                   </p>
                   <div className="relative mt-[4.5%] w-full max-w-[22rem]">
-                    <HeroActions />
+                    <HeroActions guidebookUrl={guidebookUrl} />
                   </div>
                 </div>
               </div>
@@ -234,7 +234,7 @@ export function Hero() {
               {/* Mobile actions */}
               <div data-aos="fade-up" className="w-full lg:hidden">
                 <div className="relative mx-[6.7%] mt-[8%] md:mt-[5%]">
-                  <HeroActions />
+                  <HeroActions guidebookUrl={guidebookUrl} />
                 </div>
               </div>
             </div>

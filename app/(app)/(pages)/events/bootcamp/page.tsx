@@ -8,13 +8,15 @@ export const metadata = {
 };
 
 export default function Bootcamp() {
+  const { guidebookUrl } = getBootcampConfig();
+
   return (
     <main>
       <AOSInit />
-      <Hero />
+      <Hero guidebookUrl={guidebookUrl} />
       <Speaker />
       <Timeline />
-      <GuideBookBootcamp guidebookUrl={getBootcampConfig().guidebookUrl} />
+      <GuideBookBootcamp guidebookUrl={guidebookUrl} />
       <CTASection180
         title={
           <>

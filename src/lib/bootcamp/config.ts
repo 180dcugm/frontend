@@ -1,9 +1,9 @@
-import { webLink, type RegistrationType } from "./registration";
+import type { RegistrationType } from "./registration";
 
 export const registrationsTable = "bootcamp_registrations_2026";
 export const paymentProofBucket = "bootcamp-payment-proofs-2026";
-const previousPosterUrl = "https://drive.google.com/drive/folders/1Da6Qxwn7h8NOrtDN1bCY3ejZ7E8Sdztv?usp=sharing";
-const previousGuidebookUrl = "https://drive.google.com/drive/folders/1AW7jYbjcmmGORcJJZLi0MePEtwwi6NU8?usp=drive_link";
+const posterUrl = "https://180dcugm.com/CS27-CBMainPoster";
+const guidebookUrl = "https://180dcugm.com/GuidebookConsultingBootcamp2027";
 
 function configuredFee(value: string | undefined, fallback: number | null = null) {
   if (!value?.trim()) return fallback;
@@ -12,11 +12,6 @@ function configuredFee(value: string | undefined, fallback: number | null = null
   return /^\d+$/.test(value) && Number.isSafeInteger(fee) && fee <= 1_000_000_000
     ? fee
     : null;
-}
-
-function configuredLink(value: string | undefined) {
-  const result = webLink.safeParse(value);
-  return result.success ? result.data : null;
 }
 
 export function getBootcampConfig() {
@@ -28,7 +23,7 @@ export function getBootcampConfig() {
   };
   return {
     fees,
-    guidebookUrl: configuredLink(process.env.BOOTCAMP_GUIDEBOOK_URL) ?? previousGuidebookUrl,
-    posterUrl: configuredLink(process.env.BOOTCAMP_POSTER_URL) ?? previousPosterUrl,
+    guidebookUrl,
+    posterUrl,
   };
 }
