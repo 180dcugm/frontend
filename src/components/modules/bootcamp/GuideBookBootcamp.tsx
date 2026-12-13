@@ -1,7 +1,9 @@
 import Container from "@/components/layout/Container";
 import Image from "next/image";
 
-export const GuideBookBootcamp = ({ guidebookUrl }: { guidebookUrl: string | null }) => {
+const guidebookPdf = "/file/ConsultingBootcampGuidebook2027.pdf";
+
+export const GuideBookBootcamp = ({ guidebookUrl }: { guidebookUrl: string }) => {
   return (
     <div id="bootcamp-guidebook" className="relative scroll-mt-24">
       {/* Mobile background */}
@@ -94,14 +96,21 @@ export const GuideBookBootcamp = ({ guidebookUrl }: { guidebookUrl: string | nul
               height={2000}
               className="pointer-events-none absolute bottom-0 left-0 z-50 w-[55%] -translate-x-[25%] translate-y-[35%] rotate-0 lg:left-20 lg:w-[20%] lg:translate-y-[60%]"
             />
-            <div className="relative z-40 w-full rounded-lg bg-white px-6 py-10 text-center text-gray-900">
-              {guidebookUrl ? (
-                <a href={guidebookUrl} target="_blank" rel="noopener noreferrer" className="font-lato-bold text-green-700 underline">
+            <div className="relative z-40 w-full overflow-hidden rounded-lg bg-white">
+              <div className="font-lato-bold flex flex-wrap justify-center gap-x-5 gap-y-3 px-4 py-4 text-center text-sm leading-snug text-green-700 sm:text-base">
+                <a href={guidebookUrl} target="_blank" rel="noopener noreferrer" className="underline">
                   Open the Consulting Bootcamp Guidebook
                 </a>
-              ) : (
-                <p>The 2026–27 Consulting Bootcamp guidebook is coming soon.</p>
-              )}
+                <a href={guidebookPdf} download className="underline">
+                  Download PDF
+                </a>
+              </div>
+              <iframe
+                src={`${guidebookPdf}#view=FitH`}
+                title="2027 Consulting Bootcamp Guidebook"
+                loading="lazy"
+                className="h-[70vh] min-h-96 w-full border-t border-gray-200 lg:h-[80vh]"
+              />
             </div>
           </div>
         </div>
