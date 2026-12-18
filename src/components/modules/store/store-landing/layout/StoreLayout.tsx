@@ -13,8 +13,9 @@ const StoreLayout = ({ children }: { children?: React.ReactNode }) => {
         <Image
           src="/img/mascot/mascot-love2.webp"
           alt="Eighty Mascot"
+          unoptimized
           width={303}
-          height={199}
+          height={178}
           priority
           className="pointer-events-none select-none absolute -bottom-[4px] right-[16%] z-30 h-auto w-[105px] sm:right-[18%] sm:w-[145px] md:-bottom-[6px] md:w-[185px] lg:right-[20%] lg:w-[235px] xl:-bottom-[8px] xl:right-[24%] xl:w-[275px] 2xl:right-[27.4%] 2xl:w-[303px]"
         />
