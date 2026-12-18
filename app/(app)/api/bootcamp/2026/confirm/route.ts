@@ -31,7 +31,7 @@ export async function POST(request: Request) {
   const { id } = input.data;
   const { supabase } = admin;
   const { data: record, error: lookupError } = await supabase.from(registrationsTable)
-    .select("participants, confirmed_at").eq("id", id).maybeSingle();
+    .select("participants, confirmed_at, confirmation_started_at").eq("id", id).maybeSingle();
   if (lookupError) return response("Could not read confirmation status. Check the Supabase confirmation migration.", 503);
   if (!record) return response("Registration not found.", 404);
   if (record.confirmed_at) return response("This registration is already confirmed.", 200);
@@ -43,13 +43,24 @@ export async function POST(request: Request) {
   if (!send) return response("Set up the Bootcamp email sender before confirming a registration.", 503);
 
   // The conditional update lets only one request send for this registration at a time.
+  // Avoid an `or=` filter here: PostgREST rejects it when combined with a returning select.
   const startedAt = new Date().toISOString();
-  const staleBefore = new Date(Date.now() - confirmationLeaseMs).toISOString();
-  const { data: claimed, error: claimError } = await supabase.from(registrationsTable)
-    .update({ confirmation_started_at: startedAt }).eq("id", id).is("confirmed_at", null)
-    .or(`confirmation_started_at.is.null,confirmation_started_at.lt.${staleBefore}`)
+  const activeBefore = new Date(Date.now() - confirmationLeaseMs).toISOString();
+  const locked = record.confirmation_started_at
+    ? Date.parse(record.confirmation_started_at) >= Date.now() - confirmationLeaseMs
+    : false;
+  if (locked) return response("Another confirmation is already in progress. Reload the dashboard in a few minutes.", 409);
+
+  const claim = supabase.from(registrationsTable)
+    .update({ confirmation_started_at: startedAt }).eq("id", id).is("confirmed_at", null);
+  const { data: claimed, error: claimError } = await (record.confirmation_started_at
+    ? claim.lt("confirmation_started_at", activeBefore)
+    : claim.is("confirmation_started_at", null))
     .select("confirmation_sent_emails").maybeSingle();
-  if (claimError) return response("Could not start confirmation. Check the Supabase confirmation migration.", 503);
+  if (claimError) {
+    console.error("Bootcamp confirmation claim failed:", claimError.code);
+    return response("Could not start confirmation. Please try again.", 503);
+  }
   if (!claimed) return response("This registration is already confirmed or another confirmation is in progress.", 409);
 
   const sent = new Set<string>(claimed.confirmation_sent_emails);
