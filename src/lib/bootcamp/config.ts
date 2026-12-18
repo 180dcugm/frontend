@@ -16,10 +16,9 @@ function configuredFee(value: string | undefined, fallback: number | null = null
 
 export function getBootcampConfig() {
   const fees: Record<RegistrationType, number | null> = {
-    // Keep the early individual rate until the regular Rp89,000 rate is announced.
     individual: configuredFee(process.env.BOOTCAMP_INDIVIDUAL_FEE_IDR, 79_000),
     duo: configuredFee(process.env.BOOTCAMP_DUO_FEE_IDR, 159_000),
-    team: configuredFee(process.env.BOOTCAMP_TEAM_FEE_IDR, 469_000),
+    team: configuredFee(process.env.BOOTCAMP_TEAM_FEE_IDR, 427_000),
   };
   return {
     fees,
