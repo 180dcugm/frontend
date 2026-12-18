@@ -47,12 +47,7 @@ export function createBootcampMailer() {
       text: [
         `Dear ${fullName},`,
         "",
-        "Thank you so much for registering for the 180DC Case Series 2027 Consulting Bootcamp! We are pleased to inform you that all of your submitted documents have been verified, and your registration has been successfully confirmed.",
-        "",
-        "As your next step, please join the official participant group chat below so you don't miss any important announcements and updates:",
-        "Group Chat: https://180dcugm.com/WAGConsultingBootcamp",
-        "",
-        "Once again, thank you for joining us—we look forward to welcoming you on board and seeing you at the bootcamp! 💚",
+        "Thank you so much for registering for the 180DC Case Series 2027 Consulting Bootcamp! We are pleased to inform you that all of your submitted documents have been verified, and your registration has been successfully confirmed. We look forward to welcoming you on board and seeing you at the bootcamp!",
         "",
         "Best regards,",
         "180DC Case Series 2027 Committee",

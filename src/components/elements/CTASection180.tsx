@@ -44,7 +44,7 @@ export default function CTASection180({
     <section
       id={id}
       className={cn(
-        "relative border-t-[3px] border-green-300 px-[5%] py-16 sm:px-[10%] lg:px-[4%] lg:py-24",
+        "relative border-t-[3px] border-green-300 px-[5%] pt-16 pb-28 sm:px-[10%] sm:pb-36 md:pb-40 lg:px-[4%] lg:pt-24 lg:pb-44 xl:pb-48 2xl:pb-56",
         background === "dark" && "bg-[#1A1A1A]",
         background === "gradient" && "bg-linear-to-b from-gray-900 to-black",
         className

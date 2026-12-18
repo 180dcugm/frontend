@@ -6,7 +6,6 @@ import Link from "next/link";
 import Button180 from "@/components/elements/Button180";
 import Container from "@/components/layout/Container";
 import type { Hero as HeroType } from "@/payload-types";
-import { NavbarResolver } from "@/components/elements/Navbar/NavbarResolver";
 import { ArrowUpRight, Phone } from "lucide-react";
 import ContactUsButton180 from "@/components/elements/ContactUsButton180";
 
@@ -47,7 +46,7 @@ export function Hero({ heroData }: { heroData: Partial<HeroType> }) {
   return (
     <>
       {/* Hero */}
-      <div className="relative z-10 flex h-fit min-h-screen w-full items-center rounded-b-4xl border-b-6 border-white bg-[#313131] px-[5%] max-lg:pt-[15vh] max-lg:pb-[25vh] sm:px-[10%] lg:h-[50vw] lg:px-[4%]">
+      <div className="relative z-10 flex h-fit min-h-screen w-full items-center rounded-b-4xl border-b-6 border-white bg-[#313131] px-[5%] pt-[108px] pb-12 max-lg:pb-[16vh] sm:px-[10%] lg:h-fit lg:px-[4%] lg:pt-[108px]">
         {/* Hero Background */}
         <Image
           src="/img/homepage/hero-background.webp"
@@ -57,9 +56,8 @@ export function Hero({ heroData }: { heroData: Partial<HeroType> }) {
           className="absolute inset-0 z-10 h-full w-full object-cover"
         />
         <Container className="flex flex-col">
-          <NavbarResolver />
           {/* Hero Content */}
-          <div className="relative z-20 flex w-full flex-col gap-8 py-5 text-white lg:min-h-[60vh] lg:flex-row lg:items-center lg:justify-between lg:gap-0 lg:pt-15">
+          <div className="relative z-20 flex w-full flex-col gap-8 py-5 text-white lg:flex-row lg:items-start lg:justify-between lg:gap-10 lg:pt-24 xl:pt-28">
             {/* Kolom Kiri */}
             <div className="flex w-full flex-col justify-center gap-10 max-lg:items-center">
               {/* Teks */}
@@ -97,12 +95,21 @@ export function Hero({ heroData }: { heroData: Partial<HeroType> }) {
 
             {/* Kolom Kanan */}
             <div
-              className="flex w-full items-center justify-center lg:w-[52%] lg:justify-end"
+              className="mt-16 flex w-full items-center justify-center sm:mt-20 lg:mt-0 lg:w-[54%] lg:justify-end xl:w-[600px] xl:shrink-0"
               data-aos="fade-left"
               data-aos-delay="400"
             >
-              <div className="relative h-[480px] w-full sm:h-[430px] lg:w-[860px]">
+              <div className="relative h-[420px] w-full sm:h-[360px] lg:h-[345px] lg:w-full lg:max-w-[600px] xl:h-[360px] xl:w-[600px]">
                 <div className="relative h-full w-full">
+                  <Image
+                    src="/img/mascot/mascot-idea.webp"
+                    alt="Eighty Idea Mascot"
+                    width={317}
+                    height={210}
+                    priority
+                    className="pointer-events-none select-none absolute bottom-full right-[6%] z-30 -mb-[6px] h-auto w-[105px] sm:right-[8%] sm:-mb-[7px] sm:w-[130px] lg:right-[8%] lg:-mb-[8px] lg:w-[155px] xl:right-[9%] xl:-mb-[9px] xl:w-[180px]"
+                  />
+
                   {/* Green News Tab */}
                   <div className="absolute top-0 left-0 z-30 flex items-center rounded-full bg-[#73B743] px-4 py-2.5 shadow-lg sm:px-6 sm:py-3.5 lg:px-10">
                     <div className="mr-2 flex items-center gap-1.5 sm:mr-3 sm:gap-2">
@@ -117,13 +124,13 @@ export function Hero({ heroData }: { heroData: Partial<HeroType> }) {
 
                   {/* 1. Main Card Body (The large bottom rectangle) */}
                   <div className="absolute inset-0 top-[40px] z-10 overflow-hidden rounded-b-[30px] border-r border-b border-l border-white/10 bg-[#3A3A3A] shadow-2xl sm:top-[50px] sm:rounded-b-[40px]">
-                    <div className="relative mx-auto grid h-full grid-cols-1 items-center justify-center gap-6 px-6 py-6 sm:grid-cols-2 sm:gap-6 sm:px-14 sm:py-4 lg:py-8">
+                    <div className="relative mx-auto grid h-full grid-cols-1 items-center justify-center gap-4 px-6 py-5 sm:grid-cols-2 sm:gap-6 sm:px-9 sm:py-5 lg:px-10 lg:py-6">
                       {/* Left: Content */}
-                      <div className="mt-6 flex flex-1 flex-col text-white max-sm:text-center sm:mt-0">
-                        <div className="font-avenir-black text-[24px] leading-[1.1] text-white sm:text-[32px] lg:text-[38px]">
+                      <div className="mt-4 flex flex-1 flex-col text-white max-sm:text-center sm:mt-0">
+                        <div className="font-avenir-black text-[22px] leading-[1.1] text-white sm:text-[26px] lg:text-[30px] xl:text-[34px]">
                           {newsTitle}
                         </div>
-                        <p className="font-lato-regular mt-4 line-clamp-4 pr-0 text-[13px] leading-[1.5] text-white/85 sm:mt-6 sm:line-clamp-6 sm:pr-4 sm:text-[15px] sm:leading-[1.6]">
+                        <p className="font-lato-regular mt-3 line-clamp-4 pr-0 text-[12px] leading-[1.5] text-white/85 sm:mt-4 sm:line-clamp-5 sm:pr-2 sm:text-[13px] sm:leading-[1.55] lg:text-[14px]">
                           {newsContent}
                         </p>
                       </div>
@@ -131,7 +138,7 @@ export function Hero({ heroData }: { heroData: Partial<HeroType> }) {
                       {/* Preserve landscape publication covers as well as square news images. */}
                       <Link
                         href={newsLink}
-                        className={`group/news relative mx-auto w-full overflow-hidden rounded-[16px] border border-white/5 shadow-2xl sm:mb-12 sm:max-w-full lg:rounded-[24px] ${isLandscapeNews ? "aspect-video max-w-[320px]" : "aspect-square max-w-[200px]"}`}
+                        className={`group/news relative mx-auto w-full overflow-hidden rounded-[16px] border border-white/5 shadow-2xl sm:max-w-full lg:rounded-[20px] ${isLandscapeNews ? "aspect-video max-w-[280px]" : "aspect-square max-w-[180px]"}`}
                       >
                         <Image
                           src={newsImage}

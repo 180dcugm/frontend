@@ -3,6 +3,7 @@
 // Import Packages
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { useCallback, useEffect, useState, useContext } from "react";
 
 // Import Components
@@ -313,8 +314,16 @@ export default function Footer() {
 
   return (
     <>
-      <div className="bg-black-300 h-full w-full">
+      <div className="bg-black-300 relative z-20 h-full w-full">
         <div className="from-black-300 relative flex w-full bg-gradient-to-r to-green-300 pt-[3px] lg:rounded-tl-[20px] lg:rounded-tr-[20px]">
+          <Image
+            src="/img/mascot/mascot-wink.webp"
+            alt="Eighty Mascot"
+            unoptimized
+            width={357}
+            height={238}
+            className="pointer-events-none select-none absolute top-0 left-1/2 z-20 h-auto w-[150px] -translate-x-1/2 -translate-y-[78%] sm:w-[190px] md:w-[220px] lg:w-[240px] xl:w-[280px] 2xl:w-[320px]"
+          />
           {/* Background */}
           <div
             className={
