@@ -319,6 +319,7 @@ export default function Footer() {
           <Image
             src="/img/mascot/mascot-wink.webp"
             alt="Eighty Mascot"
+            unoptimized
             width={357}
             height={238}
             className="pointer-events-none select-none absolute top-0 left-1/2 z-20 h-auto w-[150px] -translate-x-1/2 -translate-y-[78%] sm:w-[190px] md:w-[220px] lg:w-[240px] xl:w-[280px] 2xl:w-[320px]"

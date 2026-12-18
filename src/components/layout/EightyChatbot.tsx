@@ -393,7 +393,7 @@ export default function EightyChatbot() {
                       {messages.map((msg, idx) =>
                         msg.role === "user" ? (
                           <div key={idx} className="flex justify-end pr-3">
-                            <div className="relative max-w-[min(258px,78%)] rounded-[10px] rounded-br-none bg-[#77ba47] px-5 py-2.5 text-white shadow-md">
+                            <div className="relative max-w-[min(258px,78%)] rounded-[10px] rounded-br-none bg-[#77ba47] px-5 py-2.5 text-black shadow-md">
                               <svg
                                 viewBox="0 0 12 14"
                                 aria-hidden="true"
@@ -401,7 +401,7 @@ export default function EightyChatbot() {
                               >
                                 <path d="M0 0 L0 14 L12 14 Z" fill="currentColor" />
                               </svg>
-                              <p className="whitespace-pre-wrap text-[12px] m-0 leading-[1.35] tracking-[-0.02em] font-avenir-black text-white">
+                              <p className="whitespace-pre-wrap text-[12px] m-0 leading-[1.35] tracking-[-0.02em] font-avenir-black">
                                 {msg.content}
                               </p>
                             </div>
@@ -413,7 +413,7 @@ export default function EightyChatbot() {
                               alt="Eighty"
                               className="w-[114px] h-[76px] -mb-[30px] object-contain shrink-0 pointer-events-none select-none"
                             />
-                            <div className="relative max-w-[min(258px,calc(100%-128px))] rounded-[10px] rounded-bl-none bg-[#4d4d4d] px-4 py-2.5 text-[#77ba47] shadow-md">
+                            <div className="relative max-w-[min(258px,calc(100%-128px))] rounded-[10px] rounded-bl-none bg-[#4d4d4d] px-4 py-2.5 text-gray-100 shadow-md">
                               <svg
                                 viewBox="0 0 12 14"
                                 aria-hidden="true"
@@ -422,7 +422,7 @@ export default function EightyChatbot() {
                                 <path d="M12 0 L12 14 L0 14 Z" fill="currentColor" />
                               </svg>
                               {msg.content ? (
-                                <div className="prose prose-invert prose-sm max-w-none text-[#77ba47] text-[12px] leading-[1.35] tracking-[-0.02em] prose-p:my-1 first:prose-p:mt-0 last:prose-p:mb-0 prose-p:text-[#77ba47] prose-p:font-avenir-black prose-li:text-[#77ba47] prose-li:font-avenir-heavy prose-strong:font-avenir-black prose-strong:text-[#9fce7d] prose-headings:text-[#77ba47] prose-a:text-white prose-a:underline">
+                                <div className="prose prose-invert prose-sm max-w-none text-gray-100 text-[12px] leading-[1.35] tracking-[-0.02em] prose-p:my-1 first:prose-p:mt-0 last:prose-p:mb-0 prose-p:font-avenir-black prose-li:font-avenir-heavy prose-strong:font-avenir-black prose-a:text-green-300 prose-a:underline">
                                   <ReactMarkdown
                                     remarkPlugins={[remarkGfm]}
                                     components={{
