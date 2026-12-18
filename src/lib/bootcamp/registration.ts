@@ -7,7 +7,7 @@ export const participantCounts = { individual: 1, duo: 2, team: 6 } as const;
 export const registrationLabels = {
   individual: "Register Individually",
   duo: "Register as a Duo (2 People)",
-  team: "Register as a Team (6 People)",
+  team: "Register as a Team (6 People) -- Enjoy 20% OFF!",
 } as const;
 
 export const registrationPeriod = "5–25 December 2026";

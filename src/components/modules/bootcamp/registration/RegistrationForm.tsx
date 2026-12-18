@@ -28,7 +28,6 @@ export default function RegistrationForm({
   const [step, setStep] = useState(1);
   const [regType, setRegType] = useState<RegistrationType>("individual");
   const [submitError, setSubmitError] = useState("");
-  const [inviteByDate, setInviteByDate] = useState(false);
   const form = useForm<RegistrationFormValues>();
   const stepAnchor = useRef<HTMLDivElement>(null);
 
@@ -59,7 +58,6 @@ export default function RegistrationForm({
       if (!response.ok || !result?.success) {
         throw new Error(result?.error || "Could not submit your registration. Please try again.");
       }
-      setInviteByDate(result.inviteByDate === true);
       goToStep(4);
       form.reset();
     } catch (error) {
@@ -86,7 +84,7 @@ export default function RegistrationForm({
               </p>
               <div className="space-y-4">
                 {registrationTypes.map((type) => (
-                  <Button key={type} type="button" variant="outline" size="lg" className="h-auto w-full py-6" onClick={() => {
+                  <Button key={type} type="button" variant="outline" size="lg" className="h-auto w-full py-6 whitespace-normal" onClick={() => {
                     setRegType(type);
                     goToStep(2);
                   }}>
@@ -115,13 +113,8 @@ export default function RegistrationForm({
               </p>
               <div className="rounded-lg border border-green-200 bg-green-50 p-6">
                 <p className="font-lato-regular text-md text-green-800">
-                  {inviteByDate ? (
-                    <>
-                      Participants will be added to the official WhatsApp group by
-                      <br />
-                      <strong className="font-lato-bold text-lg">18 December 2026</strong>.
-                    </>
-                  ) : "Look out for updates about the official WhatsApp group."}
+                  Participants will be added to the official WhatsApp group by{" "}
+                  <strong className="font-lato-bold text-lg">29 December 2026</strong> at the latest.
                 </p>
               </div>
               <p className="font-lato-regular text-md mt-8 text-gray-600">

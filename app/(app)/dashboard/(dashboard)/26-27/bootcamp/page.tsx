@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import ConfirmRegistrationButton from "@/components/modules/admin/bootcamp-26/ConfirmRegistrationButton";
 import { getBootcampAdmin } from "@/lib/bootcamp/admin";
+import { confirmationLeaseMs, isBootcampMailConfigured } from "@/lib/bootcamp/confirmation-email";
 import { registrationsTable } from "@/lib/bootcamp/config";
 import { formatIDR, webLink, type Participant, type RegistrationType } from "@/lib/bootcamp/registration";
 
@@ -25,6 +27,9 @@ type Registration = {
   expected_payment_idr: number;
   refund_bank: string;
   refund_account_number: string;
+  confirmed_at?: string | null;
+  confirmation_started_at?: string | null;
+  confirmation_sent_emails?: string[];
 };
 
 function RecordLink({ url, children }: { url: string | null; children: React.ReactNode }) {
@@ -44,7 +49,8 @@ export default async function BootcampAdminPage({ searchParams }: {
   const page = typeof rawPage === "string" && /^[1-9]\d{0,5}$/.test(rawPage) ? Number(rawPage) : 1;
   const offset = (page - 1) * pageSize;
   const { data, error, count } = await admin.supabase.from(registrationsTable)
-    .select("id, submitted_at, registration_type, participants, referral_source, social_proof_url, expected_payment_idr, refund_bank, refund_account_number", { count: "exact" })
+    // Keep existing registrations visible even before the confirmation columns are added.
+    .select("*", { count: "exact" })
     .order("submitted_at", { ascending: false })
     .order("id", { ascending: false })
     .range(offset, offset + pageSize - 1)
@@ -54,6 +60,8 @@ export default async function BootcampAdminPage({ searchParams }: {
   const total = count ?? 0;
   const lastPage = Math.max(1, Math.ceil(total / pageSize));
   if (!error && page > lastPage) redirect(`${dashboardPath}?page=${lastPage}`);
+  const mailConfigured = isBootcampMailConfigured();
+  const activeAfter = Date.now() - confirmationLeaseMs;
 
   return (
     <main className="min-h-screen bg-neutral-950 px-5 pt-28 pb-16 text-white sm:px-10">
@@ -76,6 +84,7 @@ export default async function BootcampAdminPage({ searchParams }: {
                     <span className="ml-3 text-sm text-gray-300">
                       {typeLabels[record.registration_type]} · {dateFormat.format(new Date(record.submitted_at))} WIB
                     </span>
+                    {record.confirmed_at && <span className="ml-3 text-sm font-semibold text-green-300">Confirmed</span>}
                   </summary>
                   <div className="border-t border-white/10 p-5">
                     <dl className="grid gap-3 text-sm sm:grid-cols-2">
@@ -104,6 +113,16 @@ export default async function BootcampAdminPage({ searchParams }: {
                         </section>
                       ))}
                     </div>
+                    <ConfirmRegistrationButton
+                      id={record.id}
+                      confirmed={Boolean(record.confirmed_at)}
+                      inProgress={Boolean(record.confirmation_started_at && Date.parse(record.confirmation_started_at) > activeAfter)}
+                      disabledReason={record.confirmation_sent_emails === undefined
+                        ? "Apply the Bootcamp confirmation migration to enable this button."
+                        : !mailConfigured ? "Set up the Bootcamp email sender to enable this button." : null}
+                      sentCount={record.confirmation_sent_emails?.length ?? 0}
+                      recipientCount={record.participants.length}
+                    />
                   </div>
                 </details>
               ))}

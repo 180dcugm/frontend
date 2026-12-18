@@ -90,10 +90,7 @@ export async function POST(request: Request) {
       return invalid("Could not save your registration. Please try again.", 500);
     }
 
-    return NextResponse.json({
-      success: true,
-      inviteByDate: now < Date.parse("2026-12-19T00:00:00+07:00"),
-    }, { status: 201 });
+    return NextResponse.json({ success: true }, { status: 201 });
   } catch {
     console.error("Unexpected bootcamp registration failure");
     return invalid("Could not submit your registration. Please try again.", 500);
