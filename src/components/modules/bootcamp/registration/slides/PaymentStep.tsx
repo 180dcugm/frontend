@@ -15,7 +15,33 @@ import {
 import InputField from "../components/InputField";
 import UploadFileField from "../components/UploadFileField";
 
-const accountNumber = "709244333300";
+function PaymentNumber({ label, number }: { label: string; number: string }) {
+  async function copyNumber() {
+    try {
+      await navigator.clipboard.writeText(number.replaceAll(" ", ""));
+      toast.success(`${label} copied.`);
+    } catch {
+      toast.error("Couldn’t copy the number. Please copy it manually.");
+    }
+  }
+
+  return (
+    <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-gray-200">
+      <p className="font-lato-regular text-md text-gray-600">{label}:</p>
+      <div className="flex flex-wrap items-center gap-2">
+        <p className="font-avenir-black select-text text-2xl text-green-300">{number}</p>
+        <button
+          type="button"
+          aria-label={`Copy ${label}`}
+          onClick={copyNumber}
+          className="rounded-md bg-green-100 px-3 py-1 text-xs font-medium text-green-600 transition-colors hover:bg-green-200 hover:text-white"
+        >
+          Copy
+        </button>
+      </div>
+    </div>
+  );
+}
 
 export default function PaymentStep({ count, fee, error, onBack }: {
   count: number;
@@ -25,15 +51,6 @@ export default function PaymentStep({ count, fee, error, onBack }: {
 }) {
   const { register, watch, formState: { errors, isSubmitting } } = useFormContext<RegistrationFormValues>();
   const commitment = count * commitmentFeePerPerson;
-
-  async function copyAccountNumber() {
-    try {
-      await navigator.clipboard.writeText(accountNumber);
-      toast.success("Account number copied.");
-    } catch {
-      toast.error("Couldn’t copy the account number. Please copy it manually.");
-    }
-  }
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -86,25 +103,14 @@ export default function PaymentStep({ count, fee, error, onBack }: {
             <div className="my-3 h-[2px] w-[90%] bg-gray-700" />
 
             <h3 className="font-avenir-regular mb-4 text-lg font-bold text-gray-700">
-              Transfer to This Account
+              Pay by Bank Transfer or PayPal
             </h3>
             <div className="flex flex-row items-center justify-start gap-2">
               <p className="font-lato-regular text-md text-gray-600">Bank Name: </p>
               <p className="font-avenir-regular text-md font-bold text-gray-900">Bank CIMB Niaga</p>
             </div>
-            <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-gray-200">
-              <p className="font-lato-regular text-md text-gray-600">Account Number: </p>
-              <div className="flex flex-row items-center gap-2">
-                <p className="font-avenir-black text-2xl text-green-300">7092 4433 3300</p>
-                <button
-                  type="button"
-                  onClick={copyAccountNumber}
-                  className="rounded-md bg-green-100 px-3 py-1 text-xs font-medium text-green-600 transition-colors hover:bg-green-200 hover:text-white"
-                >
-                  Copy
-                </button>
-              </div>
-            </div>
+            <PaymentNumber label="Bank Account Number" number="7092 4433 3300" />
+            <PaymentNumber label="PayPal Phone Number" number="081314583552" />
             <div className="mt-2 flex flex-row items-center justify-start gap-2 border-t border-gray-200">
               <p className="font-lato-regular text-md text-gray-600">Account Holder: </p>
               <p className="font-lato-bold text-base text-gray-900">Ni Nyoman Tri Devi Suci Nirmala</p>
