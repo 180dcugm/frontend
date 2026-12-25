@@ -96,6 +96,9 @@ export default function RegistrationForm({
                 <strong className="font-lato-bold">Special note:</strong> Participants registering
                 as a Duo or Team will remain in the same group throughout the program and will not be
                 separated during team assignments.
+                <span className="mt-2 block">
+                  Participants from outside Indonesia are only permitted to register as a team (6 members).
+                </span>
               </p>
             </div>
           )}
