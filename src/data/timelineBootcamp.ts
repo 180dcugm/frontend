@@ -20,7 +20,7 @@ export const speakerSessions = [
 ];
 
 export const timelineBootcampData = [
-  { period: registrationPeriod, description: "Consulting Bootcamp Registration" },
+  { period: registrationPeriod, description: "Consulting Bootcamp Registration (Extended)" },
   ...speakerSessions.map(({ period, name }) => ({ period, description: name })),
   { period: "22–24 January 2027", description: "Mentoring Session & Mock Pitching" },
   { period: "31 January 2027", description: "Final Pitching + Awarding Day" },
