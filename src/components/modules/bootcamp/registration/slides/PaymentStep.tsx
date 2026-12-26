@@ -109,7 +109,7 @@ export default function PaymentStep({ regType, fee, error, onBack }: {
           <div className="mb-8 rounded-lg border-[2px] border-green-300/50 bg-white p-6">
             <h3 className="font-avenir-regular text-lg font-bold text-gray-700">Total Payment</h3>
             <p className="font-avenir-black mt-2 text-3xl text-black">
-              {formatIDR(fee + commitment)} <span className="font-lato-regular text-lg">or</span>{" "}
+              {formatIDR(fee + commitment)} <span className="font-lato-regular text-lg">/</span>{" "}
               <span className="whitespace-nowrap">{formatUSD(feeUsd + commitmentUsd)}</span>
             </p>
             <p className="font-lato-regular mt-1 text-sm text-gray-600">
