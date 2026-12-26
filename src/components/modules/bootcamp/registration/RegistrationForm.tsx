@@ -103,7 +103,7 @@ export default function RegistrationForm({
             </div>
           )}
           {step === 2 && <DetailsStep count={participantCounts[regType]} posterUrl={posterUrl} onBack={() => goToStep(1)} onNext={() => goToStep(3)} />}
-          {step === 3 && <PaymentStep count={participantCounts[regType]} fee={fees[regType]} error={submitError} onBack={() => {
+          {step === 3 && <PaymentStep regType={regType} fee={fees[regType]} error={submitError} onBack={() => {
             form.resetField("paymentProof");
             goToStep(2);
           }} />}

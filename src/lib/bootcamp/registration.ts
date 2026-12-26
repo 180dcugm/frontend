@@ -10,9 +10,10 @@ export const registrationLabels = {
   team: "Register as a Team (6 People) -- Enjoy 20% OFF!",
 } as const;
 
-export const registrationPeriod = "5–25 December 2026";
+export const registrationPeriod = "5–28 December 2026";
 const opensAt = Date.parse("2026-12-05T00:00:00+07:00");
-const closesAt = Date.parse("2026-12-26T00:00:00+07:00");
+// Allow one extra hour after the published deadline for submissions in progress.
+const closesAt = Date.parse("2026-12-29T01:00:00+07:00");
 
 export function registrationStatus(now = Date.now()) {
   if (now < opensAt) return "upcoming";
@@ -20,6 +21,12 @@ export function registrationStatus(now = Date.now()) {
 }
 
 export const commitmentFeePerPerson = 50_000;
+export const commitmentFeeUsdCentsPerPerson = 260;
+export const bootcampFeeUsdCents: Record<RegistrationType, number> = {
+  individual: 440,
+  duo: 840,
+  team: 2250,
+};
 export const maxProofKB = 500;
 export const proofFormats = { "image/jpeg": "jpeg", "image/png": "png", "image/webp": "webp" } as const;
 export const referralSources = ["Instagram", "LinkedIn", "Friends", "Others"] as const;

@@ -4,16 +4,24 @@ import { useFormContext } from "react-hook-form";
 import { toast } from "sonner";
 import { Button } from "@/components/elements/Form/button";
 import {
+  bootcampFeeUsdCents,
   commitmentFeePerPerson,
+  commitmentFeeUsdCentsPerPerson,
   formatIDR,
   maxProofKB,
+  participantCounts,
   proofFormats,
   refundSchema,
   validateField,
   type RegistrationFormValues,
+  type RegistrationType,
 } from "@/lib/bootcamp/registration";
 import InputField from "../components/InputField";
 import UploadFileField from "../components/UploadFileField";
+
+function formatUSD(cents: number) {
+  return `USD ${(cents / 100).toFixed(2)}`;
+}
 
 function PaymentNumber({ label, number }: { label: string; number: string }) {
   async function copyNumber() {
@@ -43,14 +51,17 @@ function PaymentNumber({ label, number }: { label: string; number: string }) {
   );
 }
 
-export default function PaymentStep({ count, fee, error, onBack }: {
-  count: number;
+export default function PaymentStep({ regType, fee, error, onBack }: {
+  regType: RegistrationType;
   fee: number | null;
   error: string;
   onBack: () => void;
 }) {
   const { register, watch, formState: { errors, isSubmitting } } = useFormContext<RegistrationFormValues>();
+  const count = participantCounts[regType];
   const commitment = count * commitmentFeePerPerson;
+  const feeUsd = bootcampFeeUsdCents[regType];
+  const commitmentUsd = count * commitmentFeeUsdCentsPerPerson;
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -72,7 +83,9 @@ export default function PaymentStep({ count, fee, error, onBack }: {
               Commitment Fee: Your Key to an Active Learning Experience
             </h3>
             <p className="font-lato-regular mt-2 text-sm text-gray-600">
-              <strong className="font-lato-bold">What is the Rp 50,000 commitment fee for?</strong>
+              <strong className="font-lato-bold">
+                What is the {formatIDR(commitmentFeePerPerson)} / {formatUSD(commitmentFeeUsdCentsPerPerson)} commitment fee per person for?
+              </strong>
               <br />
               This refundable fee is designed to secure your active participation and ensure a dedicated
               learning environment for all attendees. It shows your commitment to fully engaging with
@@ -95,10 +108,14 @@ export default function PaymentStep({ count, fee, error, onBack }: {
 
           <div className="mb-8 rounded-lg border-[2px] border-green-300/50 bg-white p-6">
             <h3 className="font-avenir-regular text-lg font-bold text-gray-700">Total Payment</h3>
-            <p className="font-avenir-black mt-2 text-3xl text-black">{formatIDR(fee + commitment)}</p>
+            <p className="font-avenir-black mt-2 text-3xl text-black">
+              {formatIDR(fee + commitment)} <span className="font-lato-regular text-lg">or</span>{" "}
+              <span className="whitespace-nowrap">{formatUSD(feeUsd + commitmentUsd)}</span>
+            </p>
             <p className="font-lato-regular mt-1 text-sm text-gray-600">
-              Bootcamp Fee: {formatIDR(fee)} + {formatIDR(commitment)} (Refundable) ={" "}
-              <strong className="font-lato-bold">{formatIDR(fee + commitment)}</strong>
+              Bootcamp Fee: {formatIDR(fee)} / {formatUSD(feeUsd)}
+              <br />
+              Refundable Commitment Fee: {formatIDR(commitment)} / {formatUSD(commitmentUsd)}
             </p>
             <div className="my-3 h-[2px] w-[90%] bg-gray-700" />
 
