@@ -41,32 +41,27 @@ function PaymentNumber({ label, number, email, address }: {
 }) {
   const [showAddress, setShowAddress] = useState(false);
   const addressId = useId();
-  const numberLabel = email ? `${label} phone number` : label;
-
-  async function copyNumber() {
+  async function copyValue(value: string, description: string) {
     try {
-      await navigator.clipboard.writeText(number.replaceAll(" ", ""));
-      toast.success(`${numberLabel} copied.`);
+      await navigator.clipboard.writeText(value);
+      toast.success(`${description} copied.`);
     } catch {
-      toast.error("Couldn’t copy the number. Please copy it manually.");
+      toast.error("Couldn’t copy to the clipboard. Please copy it manually.");
     }
   }
 
   return (
     <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-gray-200">
       <p className="font-lato-regular text-md text-gray-600">{label}:</p>
-      <div className="flex flex-wrap items-center gap-2">
-        <p className="font-avenir-black min-w-0 select-text text-2xl text-green-300">
-          {number}
-          {email && <span className="text-base [overflow-wrap:anywhere]"> / {email}</span>}
-        </p>
+      <p className="font-avenir-black select-text text-2xl text-green-300">{number}</p>
+      <div className="flex flex-wrap items-center gap-1 sm:gap-2">
         <button
           type="button"
-          aria-label={`Copy ${numberLabel}`}
-          onClick={copyNumber}
-          className="rounded-md bg-green-100 px-3 py-1 text-xs font-medium text-green-600 transition-colors hover:bg-green-200 hover:text-white"
+          aria-label={`Copy ${label}`}
+          onClick={() => copyValue(number.replaceAll(" ", ""), label)}
+          className="rounded-md bg-green-100 px-1.5 py-1 text-xs font-medium text-green-600 transition-colors hover:bg-green-200 hover:text-white sm:px-3"
         >
-          {email ? "Copy Number" : "Copy"}
+          {address ? "Copy Number" : "Copy"}
         </button>
         {address && (
           <button
@@ -74,7 +69,7 @@ function PaymentNumber({ label, number, email, address }: {
             aria-expanded={showAddress}
             aria-controls={addressId}
             onClick={() => setShowAddress((open) => !open)}
-            className="inline-flex items-center gap-1 rounded-md bg-green-100 px-3 py-1 text-xs font-medium text-green-600 transition-colors hover:bg-green-200 hover:text-white"
+            className="inline-flex items-center gap-1 rounded-md bg-green-100 px-1.5 py-1 text-xs font-medium text-green-600 transition-colors hover:bg-green-200 hover:text-white sm:px-3"
           >
             Address Info
             <ChevronDown aria-hidden="true" size={14} className={showAddress ? "rotate-180" : ""} />
@@ -87,6 +82,21 @@ function PaymentNumber({ label, number, email, address }: {
           hidden={!showAddress}
           className="font-lato-regular w-full space-y-2 rounded-md bg-gray-50 p-4 text-sm text-gray-900 select-text"
         >
+          {email && (
+            <div className="grid gap-1 sm:grid-cols-[7rem_1fr] sm:items-center">
+              <dt className="font-lato-bold text-gray-600">PayPal Email:</dt>
+              <dd className="flex flex-wrap items-center gap-2 [overflow-wrap:anywhere]">
+                <span>{email}</span>
+                <button
+                  type="button"
+                  onClick={() => copyValue(email, "PayPal email")}
+                  className="rounded-md bg-green-100 px-3 py-1 text-xs font-medium text-green-600 transition-colors hover:bg-green-200 hover:text-white"
+                >
+                  Copy Email
+                </button>
+              </dd>
+            </div>
+          )}
           {Object.entries(address).map(([field, value]) => (
             <div key={field} className="grid gap-1 sm:grid-cols-[7rem_1fr]">
               <dt className="font-lato-bold text-gray-600">{field}:</dt>
@@ -176,7 +186,7 @@ export default function PaymentStep({ regType, fee, error, onBack }: {
             </div>
             <PaymentNumber label="Bank Account Number" number="7092 4433 3300" />
             <PaymentNumber
-              label="PayPal"
+              label="PayPal Phone Number"
               number="081314583552"
               email="ninyomantridevi051@gmail.com"
               address={paypalAddress}
