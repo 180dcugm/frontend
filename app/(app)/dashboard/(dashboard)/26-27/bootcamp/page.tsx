@@ -1,36 +1,21 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { Download } from "lucide-react";
 import ConfirmRegistrationButton from "@/components/modules/admin/bootcamp-26/ConfirmRegistrationButton";
-import { getBootcampAdmin } from "@/lib/bootcamp/admin";
+import { getBootcampAdmin, typeLabels, type BootcampRegistration } from "@/lib/bootcamp/admin";
 import { confirmationLeaseMs, isBootcampMailConfigured } from "@/lib/bootcamp/confirmation-email";
 import { registrationsTable } from "@/lib/bootcamp/config";
-import { formatIDR, webLink, type Participant, type RegistrationType } from "@/lib/bootcamp/registration";
+import { formatIDR, webLink } from "@/lib/bootcamp/registration";
 
 export const dynamic = "force-dynamic";
 
 const dashboardPath = "/dashboard/26-27/bootcamp";
 const pageSize = 25;
-const typeLabels: Record<RegistrationType, string> = { individual: "Individual", duo: "Duo", team: "Team" };
 const dateFormat = new Intl.DateTimeFormat("en-GB", {
   dateStyle: "medium",
   timeStyle: "short",
   timeZone: "Asia/Jakarta",
 });
-
-type Registration = {
-  id: string;
-  submitted_at: string;
-  registration_type: RegistrationType;
-  participants: Participant[];
-  referral_source: string;
-  social_proof_url: string | null;
-  expected_payment_idr: number;
-  refund_bank: string;
-  refund_account_number: string;
-  confirmed_at?: string | null;
-  confirmation_started_at?: string | null;
-  confirmation_sent_emails?: string[];
-};
 
 function RecordLink({ url, children }: { url: string | null; children: React.ReactNode }) {
   const result = webLink.safeParse(url);
@@ -54,7 +39,7 @@ export default async function BootcampAdminPage({ searchParams }: {
     .order("submitted_at", { ascending: false })
     .order("id", { ascending: false })
     .range(offset, offset + pageSize - 1)
-    .returns<Registration[]>();
+    .returns<BootcampRegistration[]>();
 
   if (error) console.error("Bootcamp dashboard query failed:", error.code);
   const total = count ?? 0;
@@ -74,7 +59,26 @@ export default async function BootcampAdminPage({ searchParams }: {
           </p>
         ) : (
           <>
-            <p className="mb-7 text-gray-300">{total} {total === 1 ? "registration" : "registrations"}</p>
+            <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
+              <p className="text-gray-300">{total} {total === 1 ? "registration" : "registrations"}</p>
+              {total > 0 && (
+                <div role="group" aria-label="Export all pages" className="flex flex-wrap items-center gap-4 text-sm">
+                  <a
+                    href="/api/bootcamp/2026/export?format=xlsx"
+                    download
+                    className="inline-flex items-center gap-2 rounded-lg bg-green-300 px-4 py-2 font-semibold text-neutral-950 hover:bg-green-200"
+                  >
+                    <Download size={16} aria-hidden="true" /> Export all (Excel · 2 tabs)
+                  </a>
+                  <a href="/api/bootcamp/2026/export?format=registrations" download className="text-green-300 underline">
+                    Registrations CSV
+                  </a>
+                  <a href="/api/bootcamp/2026/export?format=participants" download className="text-green-300 underline">
+                    Participants CSV
+                  </a>
+                </div>
+              )}
+            </div>
             {total === 0 && <p className="rounded-lg border border-white/20 p-6 text-gray-300">No registrations yet.</p>}
             <div className="space-y-3">
               {data?.map((record) => (
