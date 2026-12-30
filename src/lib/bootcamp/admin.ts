@@ -1,5 +1,27 @@
 import { createClient as createSessionClient } from "@/integrations/supabase/admin";
 import { createClient as createServiceClient } from "@/integrations/supabase/server";
+import type { Participant, RegistrationType } from "./registration";
+
+export const typeLabels: Record<RegistrationType, string> = {
+  individual: "Individual",
+  duo: "Duo",
+  team: "Team",
+};
+
+export type BootcampRegistration = {
+  id: string;
+  submitted_at: string;
+  registration_type: RegistrationType;
+  participants: Participant[];
+  referral_source: string;
+  social_proof_url: string | null;
+  expected_payment_idr: number;
+  refund_bank: string;
+  refund_account_number: string;
+  confirmed_at?: string | null;
+  confirmation_started_at?: string | null;
+  confirmation_sent_emails?: string[];
+};
 
 export async function getBootcampAdmin() {
   const session = await createSessionClient();
